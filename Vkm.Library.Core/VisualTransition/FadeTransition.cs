@@ -66,14 +66,26 @@ namespace Vkm.Library.VisualTransition
             if (HasNext)
             {
                 _currentStep++;
-                using (Graphics graphics = _currentBitmap.CreateGraphics())
+
+                if (!HasNext)
                 {
-                    graphics.DrawImage(_firstBitmap.GetInternal(), new Rectangle(0, 0, _currentBitmap.Width, _currentBitmap.Height), 0, 0, _currentBitmap.Width, _currentBitmap.Height, GraphicsUnit.Pixel);
+                    using (Graphics graphics = _currentBitmap.CreateGraphics())
+                    {
+                        graphics.DrawImage(_lastBitmap.GetInternal(), new Rectangle(0, 0, _lastBitmap.Width, _lastBitmap.Height), 0, 0, _lastBitmap.Width, _lastBitmap.Height, GraphicsUnit.Pixel);
+                        Current = new BitmapRepresentation(_currentBitmap);
+                    }
+                }
+                else
+                {
+                    using (Graphics graphics = _currentBitmap.CreateGraphics())
+                    {
+                        graphics.DrawImage(_firstBitmap.GetInternal(), new Rectangle(0, 0, _currentBitmap.Width, _currentBitmap.Height), 0, 0, _currentBitmap.Width, _currentBitmap.Height, GraphicsUnit.Pixel);
 
-                    var transformData = GetTransformData((float) _currentStep / _steps);
-                    graphics.DrawImage(_lastBitmap.GetInternal(), new Rectangle(0, 0, _lastBitmap.Width, _lastBitmap.Height), 0, 0, _lastBitmap.Width, _lastBitmap.Height, GraphicsUnit.Pixel, transformData);
+                        var transformData = GetTransformData((float) _currentStep / _steps);
+                        graphics.DrawImage(_lastBitmap.GetInternal(), new Rectangle(0, 0, _lastBitmap.Width, _lastBitmap.Height), 0, 0, _lastBitmap.Width, _lastBitmap.Height, GraphicsUnit.Pixel, transformData);
 
-                    Current = new BitmapRepresentation(_currentBitmap);
+                        Current = new BitmapRepresentation(_currentBitmap);
+                    }
                 }
             }
         }

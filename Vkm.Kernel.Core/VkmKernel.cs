@@ -22,7 +22,7 @@ namespace Vkm.Kernel
         public VkmKernel()
         {
             var assemblyLocation = Path.GetDirectoryName(typeof(VkmKernel).Assembly.Location);
-            var settingsLocation = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Vkm");
+            var settingsLocation = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Vkm");
 
             var moduleService = new ModulesService(assemblyLocation);
 

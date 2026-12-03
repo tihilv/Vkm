@@ -15,7 +15,7 @@ namespace Vkm.Kernel.VisualEffect
 {
     internal class VisualEffectProcessor: IDisposable
     {
-        private const float FPS = 25;
+        private const float FPS = 20;
         private const double DefaultDuration = 0.5;
 
         private readonly IDevice _device;
@@ -121,14 +121,34 @@ namespace Vkm.Kernel.VisualEffect
                     });
             }
 
-            var effectInfos = _currentTransitions.Values.Where(t => t.Transition.HasNext);
+            var effectInfos = _currentTransitions.Values.Where(t => t.Transition.HasNext).ToArray();
 
-            _currentDrawElementsCache.Clear();
-
-            foreach (var effectInfo in effectInfos)
+            if (effectInfos.Any())
             {
-                effectInfo.Transition.Next();
-                _currentDrawElementsCache.Add(new LayoutDrawElement(effectInfo.Location, effectInfo.Transition.Current));
+                if (effectInfos.Length > 4)
+                {
+                    Parallel.ForEach(effectInfos, effectInfo =>
+                    {
+                        effectInfo.Transition.Next();
+                    });
+                }
+                else
+                {
+                    foreach (var effectInfo in effectInfos)
+                    {
+                        effectInfo.Transition.Next();
+                    }
+                }
+
+                _currentDrawElementsCache.Clear();
+                foreach (var effectInfo in effectInfos)
+                {
+                    _currentDrawElementsCache.Add(new LayoutDrawElement(effectInfo.Location, effectInfo.Transition.Current));
+                }
+            }
+            else
+            {
+                _currentDrawElementsCache.Clear();
             }
 
             if (_currentDrawElementsCache.Any())

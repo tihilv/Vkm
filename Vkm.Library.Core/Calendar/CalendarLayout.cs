@@ -87,6 +87,18 @@ namespace Vkm.Library.Calendar
         {
             return $"{fromDateTime:t}\n{toDateTime:t}\n{fromDateTime:dd-MM-yy}";
         }
+
+        private AppointmentInfo[] GetCalendar(ICalendarService calendarService, DateTime from, DateTime to)
+        {
+            try
+            {
+                return calendarService.GetCalendar(from, to);
+            }
+            catch
+            {
+                return [];
+            }
+        }
         
         private async void ProcessDraw()
         {
@@ -95,7 +107,7 @@ namespace Vkm.Library.Calendar
                 var from = DateTime.Now.Subtract(_options.ExpiredMeetingTolerance);
                 var to = from.AddDays(2).Date;
 
-                _appointments = _calendarServices.SelectMany(c => c.GetCalendar(from, to)).OrderBy(c=>c.FromDateTime).ToArray();
+                _appointments = _calendarServices.SelectMany(c => GetCalendar(c, from, to)).OrderBy(c=>c.FromDateTime).ToArray();
 
                 var rows = _layoutContext.ButtonCount.Height;
                 var columns = _layoutContext.ButtonCount.Width;

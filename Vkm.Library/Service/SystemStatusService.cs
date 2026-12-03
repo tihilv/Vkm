@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Linq;
 using System.Net.NetworkInformation;
+using System.Threading.Tasks;
 using Vkm.Api.Data;
 using Vkm.Api.Identification;
 using Vkm.Common.Win32.Win32;
@@ -28,8 +29,11 @@ namespace Vkm.Library.Service
 
         public void Init()
         {
-            _cpuCounter = new PerformanceCounter("Processor", "% Processor Time", "_Total");
-            _ramCounter = new PerformanceCounter("Memory", "Available MBytes");
+            Task.Run(() =>
+            {
+                _cpuCounter = new PerformanceCounter("Processor", "% Processor Time", "_Total");
+                _ramCounter = new PerformanceCounter("Memory", "Available MBytes");
+            });
 
             _networkInterfaces = NetworkInterface.GetAllNetworkInterfaces().Where(n => n.NetworkInterfaceType != NetworkInterfaceType.Loopback).ToArray();
             _netStats = new IPv4InterfaceStatistics[_networkInterfaces.Length];
@@ -40,7 +44,7 @@ namespace Vkm.Library.Service
 
         public int GetCpuLoad()
         {
-            return (int) _cpuCounter.NextValue();
+            return (int) (_cpuCounter?.NextValue() ?? 0);
         }
 
         public long GetTotalMemoryMBytes()
@@ -50,7 +54,7 @@ namespace Vkm.Library.Service
 
         public long GetFreeMemoryMBytes()
         {
-            return (long)_ramCounter.NextValue();
+            return (long)(_ramCounter?.NextValue() ?? 0);
         }
 
         public NetworkStats GetNetworkStats()

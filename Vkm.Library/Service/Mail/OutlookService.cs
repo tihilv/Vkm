@@ -100,12 +100,15 @@ namespace Vkm.Library.Service.Mail
         public bool TryShowAppointment(AppointmentInfo appointmentInfo)
         {
             var app = GetAppointmentsInRange(_calendarFolder, appointmentInfo.FromDateTime.AddMinutes(-5), appointmentInfo.FromDateTime.AddMinutes(5));
-            foreach (AppointmentItem item in app)
+            if (app != null)
             {
-                if (GetAppointmentInfo(item) == appointmentInfo)
+                foreach (AppointmentItem item in app)
                 {
-                    item.Display(false);
-                    return true;
+                    if (GetAppointmentInfo(item) == appointmentInfo)
+                    {
+                        item.Display(false);
+                        return true;
+                    }
                 }
             }
 

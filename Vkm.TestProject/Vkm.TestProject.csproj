@@ -16,6 +16,7 @@
       <ProjectReference Include="..\Vkm.Intercom.Service.Core\Vkm.Intercom.Service.Core.csproj" />
       <ProjectReference Include="..\Vkm.Intercom\Vkm.Intercom.Core.csproj" />
       <ProjectReference Include="..\Vkm.Kernel.Core\Vkm.Kernel.Core.csproj" />
+      <ProjectReference Include="..\Vkm.Library\Vkm.Library.csproj" />
     </ItemGroup>
 
 </Project>
