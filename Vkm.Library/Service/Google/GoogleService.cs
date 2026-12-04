@@ -191,6 +191,9 @@ namespace Vkm.Library.Service.Google
                 if (root.TryGetProperty("items", out var items))
                     foreach (var item in items.EnumerateArray())
                     {
+                        if (GetString(item, "eventType") == "workingLocation")
+                            continue;
+                        
                         if (GetString(item, "status") == "cancelled" || !item.TryGetProperty("start", out var start) || !item.TryGetProperty("end", out var end) ||
                             !TryGetEventTime(start, out var startTime) || !TryGetEventTime(end, out var endTime) || endTime <= startTime) continue;
                         string organiser = item.TryGetProperty("organizer", out var organizer) && organizer.ValueKind == JsonValueKind.Object
