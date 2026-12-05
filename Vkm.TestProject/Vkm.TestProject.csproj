@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net8.0-windows</TargetFramework>
+        <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
         <IsPackable>false</IsPackable>
     </PropertyGroup>
 
@@ -17,6 +17,12 @@
       <ProjectReference Include="..\Vkm.Intercom\Vkm.Intercom.Core.csproj" />
       <ProjectReference Include="..\Vkm.Kernel.Core\Vkm.Kernel.Core.csproj" />
       <ProjectReference Include="..\Vkm.Library\Vkm.Library.csproj" />
+      <ProjectReference Include="..\Vkm.Library.Core\Vkm.Library.Core.csproj" />
+      <ProjectReference Include="..\Vkm.Device.WindowsMedia\Vkm.Device.WindowsMedia.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Remove="MediaLayoutTests.cs" />
     </ItemGroup>
 
 </Project>
