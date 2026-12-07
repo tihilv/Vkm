@@ -119,7 +119,7 @@ namespace Vkm.Library.Calendar
             }
             
             string result;
-            result = nextAppointment != null ? $"{nextAppointment.FromDateTime:t}\n{nextAppointment.Location?.Split('(')[0].Trim()}" : "X";
+            result = nextAppointment != null ? $"{nextAppointment.FromDateTime:t}\n{nextAppointment.FormattedLocation}" : "X";
             
             DefaultDrawingAlgs.DrawText(bitmap, layoutContext.Options.Theme.FontFamily, result, layoutContext.Options.Theme.ForegroundColor);
 

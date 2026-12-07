@@ -116,7 +116,7 @@ namespace Vkm.Library.Calendar
                 for (byte i = 0; i < Math.Min(_layoutContext.ButtonCount.Height, _appointments.Length); i++)
                 {
                     result[i * columns] = new LayoutDrawElement(new Location(0, i), DrawText(FormatDateTime(_appointments[i].FromDateTime, _appointments[i].ToDateTime), _layoutContext));
-                    result[i * columns+1] = new LayoutDrawElement(new Location(2, i), DrawText(_appointments[i].Location, _layoutContext));
+                    result[i * columns+1] = new LayoutDrawElement(new Location(2, i), DrawText(_appointments[i].FormattedLocation, _layoutContext));
                     result[i * columns+2] = new LayoutDrawElement(new Location(1, i), DrawText(_appointments[i].Organiser, _layoutContext));
 
                     byte firstNameIndex = 3;

@@ -10,6 +10,22 @@ namespace Vkm.Library.Interfaces.Service.Calendar
     public string Organiser { get; private set; }
     public string Subject { get; private set; }
 
+    public string FormattedLocation
+    {
+      get
+      {
+        var location = Location?.Split('(')[0].Trim();
+        if (Uri.IsWellFormedUriString(location, UriKind.RelativeOrAbsolute))
+        {
+          location = new Uri(location).Host;
+          if (location.Contains("zoom", StringComparison.InvariantCultureIgnoreCase))
+            location = "Zoom";
+        }
+
+        return location;
+      }
+    }
+
     public AppointmentInfo(DateTime fromDateTime, DateTime toDateTime, string location, string organiser, string subject)
     {
       FromDateTime = fromDateTime;
