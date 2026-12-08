@@ -113,7 +113,14 @@ namespace Vkm.Library.Service.Harmony
             }
             catch (SocketException)
             {
-                this.BroadcastTo("224.0.0.1");
+                try
+                {
+                    this.BroadcastTo("224.0.0.1");
+                }
+                catch
+                {
+                    // silently fails
+                }
             }
         }
 
